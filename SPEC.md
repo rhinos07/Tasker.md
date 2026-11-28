@@ -177,7 +177,7 @@ Siehe 4. Die Gruppen ergeben sich aus dem Status (z. B. In Arbeit, Testing, Revi
 - **📅 wird nie per Drag & Drop geändert**, nur bewusst im Dialog.
 
 ### 5.6 Global
-Seitenleiste mit den Ansichten und den gespeicherten Filtern. Dazu Suche, Inbox-Zähler, Aktualisieren-Knopf und Statusanzeige für Jira und Kalender (verbunden, Cache-Stand). Hell und dunkel.
+Seitenleiste mit den Ansichten und den gespeicherten Filtern. Dazu Suche, Inbox-Zähler, Aktualisieren-Knopf und Statusanzeige für Jira und Kalender (verbunden, Cache-Stand). Hell und dunkel. Unter Omarchy folgen Farben und Eckenradius live dem Desktop-Theme, Nebenfarben werden auf lesbaren Kontrast angepasst.
 
 ## 6. Interaktionen
 

@@ -409,6 +409,7 @@ Das **Tagesbriefing** kommt zu den eingestellten Uhrzeiten (Standard 08:00) als 
   o.launch_on_start("tasker-md --minimized")
   ```
   Die Fensterregel lässt die Schnellerfassung schwebend und zentriert erscheinen statt gekachelt. Danach mit `hyprctl reload` und `hyprctl configerrors` prüfen.
+- **Omarchy-Theme:** Unter Omarchy übernimmt Tasker.md Farben und Eckenradius des Desktops, auch in der Schnellerfassung. Ein Theme-Wechsel wirkt sofort, ohne Neustart. Zu blasse Farben werden angepasst, damit die Schrift lesbar bleibt. Auf anderen Systemen richtet sich Tasker.md wie bisher nach Hell oder Dunkel.
 - **Nur eine Instanz:** Startest du Tasker.md ein zweites Mal, kommt das laufende Fenster nach vorn. Mit `--quick` öffnet sich nur die Schnellerfassung, auch wenn Tasker.md noch nicht lief.
 
 ## 16. Google Kalender verbinden

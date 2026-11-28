@@ -13,6 +13,7 @@ mod jira;
 mod quick;
 mod reminders;
 mod settings;
+mod theme;
 mod today;
 mod tray;
 mod upcoming;
@@ -412,7 +413,9 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(hotkey::plugin())
         .manage(hotkey::HotkeyState::default())
+        .manage(theme::ThemeState::default())
         .setup(|app| {
+            theme::start(app.handle());
             hotkey::apply(app.handle());
             // Ohne Tray läuft die App trotzdem, nur ohne Timer im Infobereich
             let tray = tray::setup(app.handle());
@@ -479,6 +482,7 @@ pub fn run() {
             focus::focus_day,
             focus::focus_choose_ticket,
             focus::focus_set_booked,
+            theme::get_theme,
             settings::get_settings,
             settings::save_settings,
             quick::quick_preview,

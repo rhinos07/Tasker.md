@@ -1,0 +1,19 @@
+{
+  "open": { "one": "%1 offene Aufgabe", "other": "%1 offene Aufgaben" },
+  "overdue": { "one": "%1 überfällig", "other": "%1 überfällig" },
+  "next": "Als Nächstes: %1",
+  "loading": "Wird geladen …",
+  "nothing": "Heute ist nichts geplant",
+  "allDay": "ganztägig",
+  "more": { "one": "%1 weitere", "other": "%1 weitere" },
+  "section.agenda": "Zeitplan",
+  "section.inProgress": "In Arbeit",
+  "section.scheduled": "Geplant",
+  "section.due": "Fällig",
+  "section.important": "Wichtig",
+  "action.add": "Neue Aufgabe",
+  "action.open": "Tasker.md öffnen",
+  "error.missing": "Tasker.md ist nicht installiert.",
+  "error.outdated": "Diese Version von Tasker.md ist zu alt für das Widget. Bitte aktualisieren.",
+  "error.failed": "Tasker.md konnte den Tag nicht laden. Details zeigt „tasker-md today“ im Terminal."
+}

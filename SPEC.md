@@ -368,6 +368,12 @@ In v1 schreibt die App **nicht** in Jira. Sie bereitet die Fokus-Zeiten aber so 
 - Ausgaben nach stdout, Fehler nach stderr. Rückgabewert: 0 ok, 1 Fehler, 2 falscher Aufruf. Ist die Aufgabe angelegt, der Zeitblock aber nicht, bleibt es bei 0 mit Hinweis (`blockError`), damit niemand die Aufgabe doppelt anlegt.
 - Zeitblöcke sind gegen gleichzeitiges Schreiben von App und Kommandozeile gesperrt (`timeblocks.lock`).
 
+### 6.9 Widget für die Omarchy-Leiste
+- Plugin `md.tasker.today` für die Omarchy-Shell (QML), liegt dem Arch-Paket bei und wird von Hand eingeschaltet. Es liest nur, über `tasker-md today --json`.
+- In der Leiste: Zahl der offenen Aufgaben, bei überfälligen in der Warnfarbe. Im Panel: Zeitplan, In Arbeit, Geplant, Fällig, Wichtig sowie „Neue Aufgabe“ und „Tasker.md öffnen“.
+- Texte aus Vault und Kalender werden begrenzt und nur als `PlainText` angezeigt, nie im Tooltip.
+- Der Aufruf läuft ohne Anzeige und Session-Bus: Versionen ohne Kommandozeile brechen ab, statt ihr Fenster zu öffnen. Das Widget bittet dann um ein Update.
+
 ## 7. Kalender (nur lesen): Google und ICS-Links
 - OAuth 2.0 Desktop-Flow (Loopback-Redirect), Scope `calendar.readonly`
 - Client-ID und Secret stammen aus einem eigenen Google-Cloud-Projekt des Nutzers. Sie werden beim Einrichten eingetragen und nicht mit der App ausgeliefert. Die Anleitung steht in der README.

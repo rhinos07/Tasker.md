@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
+    "test:widget": "node --test packaging/omarchy/tests/model.test.mjs",
     "check:private": "node scripts/check-private.mjs",
     "version:set": "node scripts/version.mjs set"
   },

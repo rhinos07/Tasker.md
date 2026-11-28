@@ -431,6 +431,27 @@ tasker-md add --dry-run 'Idee notieren >Haus'    # nur Vorschau, speichert nicht
 
 Alle Optionen zeigt `tasker-md --help`.
 
+### Widget für die Omarchy-Leiste
+
+Das Widget zeigt die Zahl der offenen Aufgaben von heute, bei überfälligen in der Warnfarbe. Ein Klick öffnet Zeitplan und Aufgaben. Es liest nur und ändert nichts im Vault. Das Arch-Paket bringt es mit, einschalten musst du es einmal selbst:
+
+```bash
+ln -s /usr/share/tasker-md/omarchy-plugin/md.tasker.today ~/.config/omarchy/plugins/
+omarchy plugin enable md.tasker.today
+```
+
+| Bedienung | Wirkung |
+|---|---|
+| Linksklick | Panel öffnen oder schließen |
+| Mittelklick, im Panel `n` | Neue Aufgabe |
+| Rechtsklick, im Panel `r` | Aktualisieren |
+| im Panel `o` | Tasker.md öffnen |
+
+- **Gezählt werden** Zeitblöcke, „In Arbeit“, „Geplant“ und „Fällig“. „Wichtig“ steht nur in der Liste.
+- **Aktualisiert wird** jede Minute und beim Öffnen des Panels. Den Abstand in Sekunden änderst du mit `omarchy bar set md.tasker.today refreshIntervalSec 300 --json`, nur Arbeit zeigt `omarchy bar set md.tasker.today scope work` (auch `private` oder `all`).
+- **Termine** kommen wie bei der Kommandozeile aus dem Zwischenspeicher der App. Die Restzeit des Fokus-Timers zeigt das Widget nicht.
+- **Ausschalten:** `omarchy plugin disable md.tasker.today`
+
 ## 16. Google Kalender verbinden
 
 Tasker.md liest deine Termine aus Google Kalender (nur lesen, die nächsten 14 Tage). Dafür legst du einmalig ein eigenes, kostenloses Google-Cloud-Projekt an, denn Tasker.md bringt keine eigenen Google-Zugangsdaten mit:

@@ -3,6 +3,7 @@
 
 mod autostart;
 mod calendar;
+pub mod cli;
 mod filters;
 mod focus;
 mod google;
@@ -53,8 +54,13 @@ fn demo_config() -> Option<Config> {
 }
 
 fn resolve_config(app: &tauri::AppHandle, demo: bool) -> Result<(Config, &'static str), String> {
+    resolve_config_at(config_path(app), demo)
+}
+
+/// Wie [`resolve_config`], aber ohne laufende App (für die Kommandozeile).
+fn resolve_config_at(path: Option<PathBuf>, demo: bool) -> Result<(Config, &'static str), String> {
     if !demo {
-        if let Some(p) = config_path(app).filter(|p| p.is_file()) {
+        if let Some(p) = path.filter(|p| p.is_file()) {
             return Config::load(&p).map(|c| (c, "config")).map_err(|e| e.to_string());
         }
     }

@@ -95,6 +95,10 @@ Ohne API-Key und ohne Admin-Rechte, sofern das Veröffentlichen von Kalendern er
 
 Der Link wirkt wie ein Passwort: Wer ihn kennt, sieht den Kalender. Tasker.md speichert ihn nur im Schlüsselbund. Serientermine, Ausnahmen und Zeitzonen (auch Windows-Zonennamen) werden umgerechnet. Funktioniert genauso mit anderen ICS-Links, z. B. aus Nextcloud oder iCloud.
 
+## Kommandozeile
+
+`tasker-md today --json` und `tasker-md add '…'` laufen ohne Fenster, z. B. für Skripte und Widgets. Mehr dazu im [Handbuch](docs/HANDBUCH.md#kommandozeile) und mit `tasker-md --help`.
+
 ## Datenschutz
 
 Das Repo enthält keine persönlichen Daten. Vor jedem Commit prüft ein Hook auf Benutzerpfade, konkrete Atlassian-Domains, E-Mail-Adressen und eigene private Begriffe:

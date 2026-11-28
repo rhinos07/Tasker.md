@@ -362,6 +362,12 @@ In v1 schreibt die App **nicht** in Jira. Sie bereitet die Fokus-Zeiten aber so 
 - **Tagesbriefing:** Zu einstellbaren Uhrzeiten (Standard 08:00) kommt eine Zusammenfassung aus der Heute-Ansicht, z. B. „3 geplant, 1 überfällig · nächster Termin 09:00 Daily · erster Zeitblock 10:00“.
 - **Filter:** `erinnerung` zeigt Aufgaben mit ⏰.
 
+### 6.8 Kommandozeile
+- `tasker-md today [--json] [--scope work|private]` zeigt den Tag, `tasker-md add [--json] [--dry-run] <Text>` legt eine Aufgabe in der Syntax der Schnelleingabe an (6.2).
+- Läuft ohne Fenster und ohne laufende App, ohne Netzwerk und ohne Schlüsselbund. Termine kommen aus dem Cache der App.
+- Ausgaben nach stdout, Fehler nach stderr. Rückgabewert: 0 ok, 1 Fehler, 2 falscher Aufruf. Ist die Aufgabe angelegt, der Zeitblock aber nicht, bleibt es bei 0 mit Hinweis (`blockError`), damit niemand die Aufgabe doppelt anlegt.
+- Zeitblöcke sind gegen gleichzeitiges Schreiben von App und Kommandozeile gesperrt (`timeblocks.lock`).
+
 ## 7. Kalender (nur lesen): Google und ICS-Links
 - OAuth 2.0 Desktop-Flow (Loopback-Redirect), Scope `calendar.readonly`
 - Client-ID und Secret stammen aus einem eigenen Google-Cloud-Projekt des Nutzers. Sie werden beim Einrichten eingetragen und nicht mit der App ausgeliefert. Die Anleitung steht in der README.
@@ -418,7 +424,7 @@ Das Repository ist öffentlich. **Es enthält keine persönlichen Daten.**
   - Tagesnotiz aus Vorlage erzeugen
   - Kanban
   - Zeitberichte
-  - CLI und MCP-Server
+  - MCP-Server (die CLI gibt es schon, siehe 6.8)
   - Linux
 - **Nicht geplant:** Mobile, Mehrbenutzer, Meeting-Notizen
 

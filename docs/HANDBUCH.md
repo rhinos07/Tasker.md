@@ -412,6 +412,25 @@ Das **Tagesbriefing** kommt zu den eingestellten Uhrzeiten (Standard 08:00) als 
 - **Omarchy-Theme:** Unter Omarchy übernimmt Tasker.md Farben und Eckenradius des Desktops, auch in der Schnellerfassung. Ein Theme-Wechsel wirkt sofort, ohne Neustart. Zu blasse Farben werden angepasst, damit die Schrift lesbar bleibt. Auf anderen Systemen richtet sich Tasker.md wie bisher nach Hell oder Dunkel.
 - **Nur eine Instanz:** Startest du Tasker.md ein zweites Mal, kommt das laufende Fenster nach vorn. Mit `--quick` öffnet sich nur die Schnellerfassung, auch wenn Tasker.md noch nicht lief.
 
+### Kommandozeile
+
+Für Skripte, Widgets und Agenten gibt es zwei Befehle. Sie öffnen kein Fenster, und die App muss dafür nicht laufen:
+
+```bash
+tasker-md today                        # Termine, Zeitblöcke und Aufgaben von heute
+tasker-md today --json --scope work    # als JSON, nur Arbeit
+tasker-md add 'Angebot einholen morgen 14:00 30m @telefon !1 >Gartenhaus'
+tasker-md add --dry-run 'Idee notieren >Haus'    # nur Vorschau, speichert nichts
+```
+
+- **Anführungszeichen nicht vergessen:** Ohne sie leitet die Shell bei `>` die Ausgabe in eine Datei um. Die Syntax ist dieselbe wie in der [Schnelleingabe](#11-schnelleingabe).
+- **Termine** kommen aus dem Zwischenspeicher, den die App aktualisiert. Wie alt sie sind, steht im JSON unter `calendarFetchedAt`.
+- **Rückgabewert:** 0 = ok, 1 = Fehler, 2 = falscher Aufruf. Fehler erscheinen auf stderr. Klappt nur der Zeitblock nicht, ist die Aufgabe trotzdem angelegt: Dann kommt 0 mit einem Hinweis (im JSON `blockError`).
+- **Rückgängig** gibt es auf der Kommandozeile nicht. Im Zweifel erst mit `--dry-run` prüfen.
+- **Windows:** Die Ausgabe erscheint nicht direkt im Terminal, sondern nur über eine Umleitung oder Pipe.
+
+Alle Optionen zeigt `tasker-md --help`.
+
 ## 16. Google Kalender verbinden
 
 Tasker.md liest deine Termine aus Google Kalender (nur lesen, die nächsten 14 Tage). Dafür legst du einmalig ein eigenes, kostenloses Google-Cloud-Projekt an, denn Tasker.md bringt keine eigenen Google-Zugangsdaten mit:

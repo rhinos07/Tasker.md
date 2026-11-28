@@ -3,7 +3,7 @@
 //! werden zu einem Ereignis zusammengefasst.
 
 use notify_debouncer_mini::notify::{RecommendedWatcher, RecursiveMode};
-use notify_debouncer_mini::{new_debouncer, DebounceEventResult, Debouncer};
+use notify_debouncer_mini::{new_debouncer, DebounceEventResult, DebouncedEventBatch, Debouncer};
 use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
@@ -39,7 +39,8 @@ pub fn watch(app: &AppHandle, state: &WatchState, cfg: &Config) -> Result<(), St
     Ok(())
 }
 
-/// Startet die Beobachtung. `on_change` erhält die Zahl relevanter Dateien pro zusammengefasstem Ereignis.
+/// Startet die Beobachtung. `on_change` erhält die Zahl relevanter Dateien pro zusammengefasstem Ereignis,
+/// nach verlorenen Ereignissen (`Rescan`) immer 1.
 pub fn start(
     cfg: &Config,
     on_change: impl Fn(usize) + Send + 'static,
@@ -47,11 +48,16 @@ pub fn start(
     let filter = ChangeFilter::new(cfg).map_err(|e| e.to_string())?;
     let mut debouncer = new_debouncer(DEBOUNCE, move |res: DebounceEventResult| {
         // Fehler des Watchers werden bewusst nicht mit Pfaden geloggt (SPEC 9).
-        if let Ok(events) = res {
-            let changed = events.iter().filter(|e| filter.is_relevant(&e.path)).count();
-            if changed > 0 {
-                on_change(changed);
+        match res {
+            Ok(DebouncedEventBatch::Events(events)) => {
+                let changed = events.iter().filter(|e| filter.is_relevant(&e.path)).count();
+                if changed > 0 {
+                    on_change(changed);
+                }
             }
+            // Ereignisse gingen verloren. Was sich geändert hat, ist unbekannt, also alles neu einlesen.
+            Ok(DebouncedEventBatch::Rescan) => on_change(1),
+            Ok(_) | Err(_) => {}
         }
     })
     .map_err(|e| format!("Watcher konnte nicht starten: {e}"))?;

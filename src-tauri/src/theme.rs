@@ -68,6 +68,7 @@ fn refresh(app: &AppHandle, dir: &Path) {
     let state = app.state::<ThemeState>();
     // Die Sperre gilt auch beim Lesen, damit kein älterer Stand einen neueren überschreibt
     let mut current = state.current.lock().unwrap_or_else(|p| p.into_inner());
+    #[cfg_attr(not(target_os = "linux"), allow(unused_mut))]
     let Some(mut theme) = load(dir) else { return };
     #[cfg(target_os = "linux")]
     if let Some(r) = hyprland::rounding() {

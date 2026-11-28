@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "md.tasker.today",
+  "name": "Tasker.md",
+  "version": "1.0.0",
+  "author": "Tasker.md",
+  "license": "MIT",
+  "description": "Today's tasks, time blocks and events from Tasker.md in the Omarchy bar.",
+  "repository": "https://github.com/rhinos07/Tasker.md.git",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Tasker.md",
+    "description": "Open tasks and the next appointment, with today's plan in a panel.",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "refreshIntervalSec": 60, "scope": "all" },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 15,
+        "max": 3600,
+        "step": 15,
+        "defaultValue": 60
+      }
+    ]
+  }
+}

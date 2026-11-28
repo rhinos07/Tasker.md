@@ -99,6 +99,10 @@ Der Link wirkt wie ein Passwort: Wer ihn kennt, sieht den Kalender. Tasker.md sp
 
 `tasker-md today --json` und `tasker-md add '…'` laufen ohne Fenster, z. B. für Skripte und Widgets. Mehr dazu im [Handbuch](docs/HANDBUCH.md#kommandozeile) und mit `tasker-md --help`.
 
+## Widget für Omarchy
+
+Das Arch-Paket enthält ein Widget für die Omarchy-Leiste mit offenen Aufgaben und Tagesplan. Einrichten: siehe [Handbuch](docs/HANDBUCH.md#widget-für-die-omarchy-leiste). Der Quelltext liegt in `packaging/omarchy`, die Tests laufen mit `npm run test:widget`.
+
 ## Datenschutz
 
 Das Repo enthält keine persönlichen Daten. Vor jedem Commit prüft ein Hook auf Benutzerpfade, konkrete Atlassian-Domains, E-Mail-Adressen und eigene private Begriffe:

@@ -1,0 +1,19 @@
+{
+  "open": { "one": "%1 open task", "other": "%1 open tasks" },
+  "overdue": { "one": "%1 overdue", "other": "%1 overdue" },
+  "next": "Next: %1",
+  "loading": "Loading…",
+  "nothing": "Nothing planned for today",
+  "allDay": "all day",
+  "more": { "one": "%1 more", "other": "%1 more" },
+  "section.agenda": "Schedule",
+  "section.inProgress": "In progress",
+  "section.scheduled": "Scheduled",
+  "section.due": "Due",
+  "section.important": "Important",
+  "action.add": "New task",
+  "action.open": "Open Tasker.md",
+  "error.missing": "Tasker.md is not installed.",
+  "error.outdated": "This version of Tasker.md is too old for the widget. Please update it.",
+  "error.failed": "Tasker.md could not load today's plan. Run “tasker-md today” in a terminal for details."
+}

@@ -39,5 +39,10 @@ package() {
   done
   install -Dm644 src-tauri/icons/128x128@2x.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/tasker-md.png"
   install -Dm644 src-tauri/icons/icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/tasker-md.png"
+  # Widget für die Omarchy-Leiste; einrichten siehe docs/HANDBUCH.md
+  local plugin=packaging/omarchy/md.tasker.today f
+  for f in manifest.json Panel.qml Model.js i18n/de.json i18n/en.json; do
+    install -Dm644 "$plugin/$f" "$pkgdir/usr/share/tasker-md/omarchy-plugin/md.tasker.today/$f"
+  done
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

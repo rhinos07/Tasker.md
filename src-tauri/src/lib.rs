@@ -3,6 +3,7 @@
 
 mod autostart;
 mod calendar;
+pub mod cli;
 mod filters;
 mod focus;
 mod google;
@@ -13,6 +14,7 @@ mod jira;
 mod quick;
 mod reminders;
 mod settings;
+mod theme;
 mod today;
 mod tray;
 mod upcoming;
@@ -52,8 +54,13 @@ fn demo_config() -> Option<Config> {
 }
 
 fn resolve_config(app: &tauri::AppHandle, demo: bool) -> Result<(Config, &'static str), String> {
+    resolve_config_at(config_path(app), demo)
+}
+
+/// Wie [`resolve_config`], aber ohne laufende App (für die Kommandozeile).
+fn resolve_config_at(path: Option<PathBuf>, demo: bool) -> Result<(Config, &'static str), String> {
     if !demo {
-        if let Some(p) = config_path(app).filter(|p| p.is_file()) {
+        if let Some(p) = path.filter(|p| p.is_file()) {
             return Config::load(&p).map(|c| (c, "config")).map_err(|e| e.to_string());
         }
     }
@@ -412,7 +419,9 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(hotkey::plugin())
         .manage(hotkey::HotkeyState::default())
+        .manage(theme::ThemeState::default())
         .setup(|app| {
+            theme::start(app.handle());
             hotkey::apply(app.handle());
             // Ohne Tray läuft die App trotzdem, nur ohne Timer im Infobereich
             let tray = tray::setup(app.handle());
@@ -479,6 +488,7 @@ pub fn run() {
             focus::focus_day,
             focus::focus_choose_ticket,
             focus::focus_set_booked,
+            theme::get_theme,
             settings::get_settings,
             settings::save_settings,
             quick::quick_preview,

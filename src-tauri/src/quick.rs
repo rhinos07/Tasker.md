@@ -1,9 +1,10 @@
 //! Schnelleingabe (SPEC 6.2): Vorschau, Anlegen und Rückgängig.
 
-use crate::today::{delete_block, put_block, valid_block, BlockLock, MAX_BLOCK_MINUTES};
+use crate::today::{blocks_path, delete_block, put_block, valid_block, BlockLock, MAX_BLOCK_MINUTES};
 use crate::{resolve_config, today, writable_config};
 use chrono::NaiveDate;
 use serde::Serialize;
+use std::path::Path;
 use tasker_core::create::{add_task, create_inbox_note, undo_insert, InsertResult};
 use tasker_core::quick::{note_title, parse_quick, QuickTask};
 use tasker_core::today::{parse_hm, TimeBlock};
@@ -24,27 +25,27 @@ pub struct Target {
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct BlockPlan {
-    date: NaiveDate,
-    start: String,
-    end: String,
+    pub(crate) date: NaiveDate,
+    pub(crate) start: String,
+    pub(crate) end: String,
     minutes: u32,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Preview {
-    line: String,
-    block: Option<BlockPlan>,
+    pub(crate) line: String,
+    pub(crate) block: Option<BlockPlan>,
     task: QuickTask,
     /// aufgelöstes Ziel; `None` = Inbox
-    target: Option<Target>,
+    pub(crate) target: Option<Target>,
     /// Pfad der neuen Inbox-Notiz, falls kein Ziel
-    inbox_path: Option<String>,
+    pub(crate) inbox_path: Option<String>,
     /// Vorschläge zum Text nach `>`
-    candidates: Vec<Target>,
+    pub(crate) candidates: Vec<Target>,
     contexts: Vec<String>,
     /// Hinweis, warum nicht gespeichert werden kann
-    problem: Option<String>,
+    pub(crate) problem: Option<String>,
 }
 
 fn targets(index: &Index, cfg: &Config) -> Vec<Target> {
@@ -82,7 +83,7 @@ fn resolve_target(all: &[Target], q: &str) -> (Option<Target>, Vec<Target>) {
     (chosen, candidates)
 }
 
-fn build(cfg: &Config, index: &Index, input: &str) -> Preview {
+pub(crate) fn build(cfg: &Config, index: &Index, input: &str) -> Preview {
     let task = parse_quick(input, today(), &cfg.waiting_tag);
     let all = targets(index, cfg);
     let (target, candidates) = match task.target.as_deref() {
@@ -124,19 +125,24 @@ pub fn quick_preview(app: tauri::AppHandle, input: String, demo: Option<bool>) -
 #[serde(rename_all = "camelCase")]
 pub struct Added {
     #[serde(flatten)]
-    result: InsertResult,
-    target_name: String,
+    pub(crate) result: InsertResult,
+    pub(crate) target_name: String,
     /// angelegter Zeitblock
-    block: Option<TimeBlock>,
+    pub(crate) block: Option<TimeBlock>,
     /// Aufgabe angelegt, Block aber nicht
-    block_error: Option<String>,
+    pub(crate) block_error: Option<String>,
 }
 
 #[tauri::command]
 pub fn quick_add(app: tauri::AppHandle, lock: tauri::State<'_, BlockLock>, input: String, demo: Option<bool>) -> Result<Added, String> {
     let cfg = writable_config(&app, demo.unwrap_or(false))?;
-    let index = load_index(&cfg, today()).map_err(|e| e.to_string())?;
-    let p = build(&cfg, &index, &input);
+    add(&cfg, &blocks_path(&app, false)?, &lock, &input)
+}
+
+/// Legt die Aufgabe an, bei einer Uhrzeit samt Zeitblock. Gemeinsam für App und Kommandozeile.
+pub(crate) fn add(cfg: &Config, blocks: &Path, lock: &BlockLock, input: &str) -> Result<Added, String> {
+    let index = load_index(cfg, today()).map_err(|e| e.to_string())?;
+    let p = build(cfg, &index, input);
     if let Some(problem) = p.problem {
         return Err(problem);
     }
@@ -153,7 +159,7 @@ pub fn quick_add(app: tauri::AppHandle, lock: tauri::State<'_, BlockLock>, input
         let made = parse_task_line(0, &added.result.new)
             .ok_or_else(|| "Neue Zeile nicht lesbar.".to_string())
             .and_then(|t| {
-                let index = load_index(&cfg, today()).map_err(|e| e.to_string())?;
+                let index = load_index(cfg, today()).map_err(|e| e.to_string())?;
                 let block = TimeBlock {
                     id: String::new(),
                     date: plan.date,
@@ -162,7 +168,7 @@ pub fn quick_add(app: tauri::AppHandle, lock: tauri::State<'_, BlockLock>, input
                     path: added.result.path.clone(),
                     description: t.description,
                 };
-                put_block(&app, &lock, false, &index, block)
+                put_block(blocks, lock, &index, block)
             });
         match made {
             Ok(b) => added.block = Some(b),
@@ -177,7 +183,7 @@ pub fn quick_undo(app: tauri::AppHandle, lock: tauri::State<'_, BlockLock>, resu
     let cfg = writable_config(&app, false)?;
     undo_insert(&cfg.vault.path, &result).map_err(|e| e.to_string())?;
     match block_id {
-        Some(id) => delete_block(&app, &lock, false, &id),
+        Some(id) => delete_block(&blocks_path(&app, false)?, &lock, &id),
         None => Ok(()),
     }
 }
